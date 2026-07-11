@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>For Harii 💙</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#B8C6FF,#D8B4FE,#C7D2FE);
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+
+.container{
+    width:85%;
+    max-width:600px;
+    background:rgba(255,255,255,0.55);
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    color:black;
+    box-shadow:0 0 25px gray;
+}
+
+
+h1{
+    color:#312E81;
+}
+
+h2{
+    color:#4338CA;
+}
+
+
+button{
+    background:#4338CA;
+    color:white;
+    border:none;
+    padding:15px 35px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+
+.option{
+    background:white;
+    padding:15px;
+    margin:12px;
+    border-radius:15px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+
+.option:hover{
+    background:#E0E7FF;
+    transform:scale(1.05);
+}
+
+
+.hidden{
+    display:none;
+}
+
+
+.heart{
+    position:absolute;
+    font-size:25px;
+    animation:float 8s infinite linear;
+}
+
+
+@keyframes float{
+
+from{
+top:100vh;
+}
+
+to{
+top:-10vh;
+}
+
+}
+
+
+#message{
+    font-size:18px;
+    margin-top:20px;
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="heart" style="left:10%">💙</div>
+<div class="heart" style="left:30%;animation-delay:2s">💜</div>
+<div class="heart" style="left:50%;animation-delay:4s">🤍</div>
+<div class="heart" style="left:70%;animation-delay:1s">💙</div>
+<div class="heart" style="left:90%;animation-delay:3s">💜</div>
+
+
+
+<div class="container">
+
+
+<div id="start">
+
+<h1>💙 Hey Harii 💙</h1>
+
+<p>
+
+I made a small game just for you 😊
+
+<br><br>
+
+Let's see how well you know our story...
+
+<br><br>
+
+Ready to start?
+
+</p>
+
+
+<button onclick="startGame()">
+
+Start The Journey ✨
+
+</button>
+
+</div>
+
+
+
+
+<div id="game" class="hidden">
+
+<h2 id="number"></h2>
+
+<h3 id="question"></h3>
+
+<div id="answers"></div>
+
+<p id="message"></p>
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+let current=0;
+
+
+let questions=[
+
+
+{
+q:"Because of whom did we both meet? 💙",
+
+options:[
+"Cristiano Ronaldo ⚽",
+"Taylor Swift 🎵",
+"Joseph Vijay 🎬",
+"A random coincidence 😂"
+],
+
+answer:2,
+
+correct:
+"Correct! 💙 Two Vijay fans found each other because of our favourite star 🎬",
+
+wrong:
+"Oops 😂 Think about the person who brought two fans together."
+},
+
+
+
+{
+q:"Who usually says sorry first after an argument? 😅",
+
+options:[
+"Me",
+"You",
+"Nobody",
+"The Wi-Fi 😂"
+],
+
+answer:1,
+
+correct:
+"Correct 😂 Somehow you always become the first one to say sorry 💙",
+
+wrong:
+"Nice try 😂 But we both know the answer."
+},
+
+
+
+{
+q:"Who is the most stubborn? 😂",
+
+options:[
+"Me",
+"You",
+"Both of us",
+"Nobody"
+],
+
+answer:0,
+
+correct:
+"Finally you accepted it 😂 The stubborn one has been revealed.",
+
+wrong:
+"Are you sure? Think again 😌"
+},
+
+
+
+{
+q:"Who takes longer to reply? 📱",
+
+options:[
+"Me",
+"You",
+"Both",
+"Depends"
+],
+
+answer:0,
+
+correct:
+"Correct 😂 Sometimes waiting for your reply feels like a new episode.",
+
+wrong:
+"Try again 😂"
+},
+
+
+
+{
+q:"Who is more dramatic? 🎭",
+
+options:[
+"Me",
+"You",
+"Both",
+"Nobody"
+],
+
+answer:0,
+
+correct:
+"Congratulations 😂 You won the drama award 🏆",
+
+wrong:
+"Think carefully 😏"
+},
+
+
+
+{
+q:"Who wins most arguments? 😌",
+
+options:[
+"Me",
+"You",
+"Nobody",
+"The person who says sorry first"
+],
+
+answer:0,
+
+correct:
+"Correct 😂 You always believe you win.",
+
+wrong:
+"Nice answer... but try again 😂"
+},
+
+
+
+{
+q:"What makes our story special? 💙",
+
+options:[
+"Memories",
+"Love",
+"Everything together",
+"Luck"
+],
+
+answer:2,
+
+correct:
+"Exactly 💙 Every little thing created our beautiful story.",
+
+wrong:
+"Beautiful answer... but try again 💙"
+},
+
+
+
+{
+q:"What always makes us smile? 😊",
+
+options:[
+"Money",
+"Our memories 💙",
+"Random things",
+"Nothing"
+],
+
+answer:1,
+
+correct:
+"Correct 💙 Our memories are the little treasures we keep.",
+
+wrong:
+"Think about our moments together 😊"
+},
+
+
+
+{
+q:"Where is my favourite place? ✨",
+
+options:[
+"Beach",
+"Home",
+"Wherever you are 💙",
+"Mountains"
+],
+
+answer:2,
+
+correct:
+"You found the final answer 💙",
+
+wrong:
+"One more try 😊"
+}
+
+
+];
+
+
+
+
+
+function startGame(){
+
+document.getElementById("start").classList.add("hidden");
+
+document.getElementById("game").classList.remove("hidden");
+
+showQuestion();
+
+}
+
+
+
+
+
+function showQuestion(){
+
+let q=questions[current];
+
+
+document.getElementById("number").innerHTML=
+"Question "+(current+1)+" of "+questions.length;
+
+
+document.getElementById("question").innerHTML=q.q;
+
+
+let area=document.getElementById("answers");
+
+area.innerHTML="";
+
+
+q.options.forEach(function(option,index){
+
+
+let div=document.createElement("div");
+
+div.className="option";
+
+div.innerHTML=option;
+
+
+div.onclick=function(){
+
+checkAnswer(index);
+
+};
+
+
+area.appendChild(div);
+
+
+});
+
+
+document.getElementById("message").innerHTML="";
+
+
+}
+
+
+
+
+
+function checkAnswer(choice){
+
+
+let q=questions[current];
+
+let msg=document.getElementById("message");
+
+
+if(choice==q.answer){
+
+
+msg.innerHTML=
+"✅ "+q.correct+
+"<br><br>"+
+"<button onclick='nextQuestion()'>Continue ➜</button>";
+
+}
+
+
+else{
+
+
+msg.innerHTML=
+"❌ "+q.wrong;
+
+}
+
+
+}
+
+
+
+
+
+function nextQuestion(){
+
+
+current++;
+
+
+if(current<questions.length){
+
+showQuestion();
+
+}
+
+else{
+
+finish();
+
+}
+
+
+}
+
+
+
+
+
+function finish(){
+
+
+document.getElementById("game").innerHTML=`
+
+<h1>💙 Hey Harii 💙</h1>
+
+
+<p>
+
+You completed the journey...
+
+<br><br>
+
+But the most beautiful answer was never in the options.
+
+<br><br>
+
+It was always:
+
+<br><br>
+
+<b>You 💙</b>
+
+<br><br>
+
+Thank you for every smile,
+every memory,
+every silly argument,
+and every moment.
+
+<br><br>
+
+From two Vijay fans who found each other...
+
+to a story filled with memories...
+
+<br><br>
+
+This little game was just a small way to say...
+
+</p>
+
+
+<h2>
+
+I choose you. Always 💙
+
+</h2>
+
+`;
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
